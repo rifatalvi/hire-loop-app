@@ -3,9 +3,9 @@ export const serverQuery = async (path) => {
     const res = await fetch(`${baseUri}${path}`);
     return res.json();
 }
-export const serverMutation = async (api, newCompany) =>{
+export const serverMutation = async (api, newCompany,method= 'POST') =>{
     const res = await fetch(`${baseUri}${api}`,{
-        method: "POST",
+        method: method,
         headers:{
             'content-type' : 'application/json'
         },

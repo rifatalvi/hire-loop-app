@@ -1,181 +1,141 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { authClient } from "@/lib/auth-client";
-import { HiOutlineMail, HiOutlineLockClosed, HiArrowLeft, HiOutlineExclamationCircle, HiOutlineCheckCircle } from 'react-icons/hi';
-import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai';
-import { FcGoogle } from 'react-icons/fc';
+import { useState } from "react";
+import { Card, Button, Link, TextField, Label, InputGroup, Input } from "@heroui/react";
+import { Eye, EyeSlash, At, ShieldKeyhole } from "@gravity-ui/icons";
+import { signIn } from "@/lib/auth-client";
+import { useRouter, useSearchParams } from "next/navigation";
 
-const SignInPage = () => {
-  const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-  
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-  });
+export default function SigninPage() {
+    // Form fields
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
 
-  const handleSignIn = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-    setSuccess('');
+    // UI States
+    const [isVisible, setIsVisible] = useState(false);
+    const router = useRouter();
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+    const searchParams = useSearchParams();
+    const redirectPath = searchParams.get("redirect") || "/";
 
-    await authClient.signIn.email({
-      email: formData.email,
-      password: formData.password,
-      callbackURL: "/dashboard",
-    }, {
-      onRequest: () => setLoading(true),
-      onSuccess: () => {
-        setLoading(false);
-        setSuccess("Signed in successfully! Redirecting...");
-        setTimeout(() => {
-          router.push('/Dashboard/recruiter/job');
-        }, 1500);
-      },
-      onError: (ctx) => {
-        setLoading(false);
-        setError(ctx.error.message || "Invalid email or password.");
-      }
-    });
-  };
+    const toggleVisibility = () => setIsVisible(!isVisible);
 
-  const handleGoogleSignIn = async () => {
-    setError('');
-    setSuccess('');
-    await authClient.signIn.social({
-      provider: "google",
-      callbackURL: "/dashboard",
-    });
-  };
+    const handleSignin = async (e) => {
+        e.preventDefault();
 
-  return (
-    <div className="min-h-screen w-full bg-[#030303] flex items-center justify-center p-4 relative overflow-hidden">
-      
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#5c64ff]/10 blur-[120px] pointer-events-none rounded-full" />
+        setError("");
+        setSuccess("");
+        setIsLoading(true);
 
-      <div className="relative z-10 w-full max-w-md bg-[#121212]/80 backdrop-blur-xl border border-neutral-800 rounded-3xl p-8 shadow-2xl">
-        
-        <Link 
-          href="/" 
-          className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-neutral-300 transition-colors mb-8"
-        >
-          <HiArrowLeft className="w-4 h-4" />
-          Back to Home
-        </Link>
+        try {
+            const { data, error: authError } = await signIn.email({
+                email,
+                password,
+             
+            });
 
-        <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight mb-2">
-            Welcome back
-          </h1>
-          <p className="text-sm text-neutral-400">
-            Sign in to your HireLoop account to continue.
-          </p>
+            if (authError) {
+                setError(authError.message || "Invalid email or password.");
+            } else {
+                setSuccess("Signed in successfully! Redirecting...");
+                setEmail("");
+                setPassword("");
+                router.push(redirectPath);
+
+            }
+        } catch (err) {
+            setError("An unexpected network error occurred.");
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950 px-4">
+            <Card className="w-full max-w-md p-6 shadow-sm border border-zinc-200 dark:border-zinc-800">
+
+                {/* Header Container */}
+                <div className="flex flex-col items-center justify-center gap-1 pb-6 border-b border-zinc-100 dark:border-zinc-800 mb-6 text-center">
+                    <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">Welcome back</h1>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400">Enter your credentials to access your account</p>
+                </div>
+
+                {/* Form Body */}
+                <form onSubmit={handleSignin} className="flex flex-col gap-5">
+
+                    {/* Email Field */}
+                    <TextField isRequired name="email" type="email" className="flex flex-col gap-1.5">
+                        <Label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Email Address</Label>
+                        <InputGroup className="flex items-center gap-2 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 bg-zinc-50 dark:bg-zinc-900 focus-within:border-primary transition-colors">
+                            <At className="text-zinc-400 pointer-events-none" size={16} />
+                            <Input
+                                placeholder="you@example.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full bg-transparent py-2 text-sm outline-none border-none text-zinc-900 dark:text-zinc-100"
+                            />
+                        </InputGroup>
+                    </TextField>
+
+                    {/* Password Field */}
+                    <TextField isRequired name="password" className="flex flex-col gap-1.5">
+                        <Label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Password</Label>
+                        <InputGroup className="flex items-center gap-2 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 bg-zinc-50 dark:bg-zinc-900 focus-within:border-primary transition-colors">
+                            <ShieldKeyhole className="text-zinc-400 pointer-events-none" size={16} />
+                            <Input
+                                type={isVisible ? "text" : "password"}
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full bg-transparent py-2 text-sm outline-none border-none text-zinc-900 dark:text-zinc-100"
+                            />
+                            <button
+                                className="focus:outline-none text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition"
+                                type="button"
+                                onClick={toggleVisibility}
+                                aria-label="toggle password visibility"
+                            >
+                                {isVisible ? <EyeSlash size={18} /> : <Eye size={18} />}
+                            </button>
+                        </InputGroup>
+                    </TextField>
+
+                    {/* Dynamic Status Badges */}
+                    {error && (
+                        <div className="p-3.5 text-xs font-medium rounded-xl bg-red-100/60 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900">
+                            <span className="font-semibold">Error:</span> {error}
+                        </div>
+                    )}
+
+                    {success && (
+                        <div className="p-3.5 text-xs font-medium rounded-xl bg-emerald-100/60 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900">
+                            <span className="font-semibold">Success:</span> {success}
+                        </div>
+                    )}
+
+                    {/* Action Button */}
+                    <Button
+                        type="submit"
+                        color="primary"
+                        className="w-full font-semibold rounded-xl text-sm h-12"
+                        isLoading={isLoading}
+                        isDisabled={isLoading}
+                    >
+                        Sign In
+                    </Button>
+
+                    {/* Navigation Option */}
+                    <div className="text-center pt-4 border-t border-zinc-100 dark:border-zinc-800 mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        New to HireLoop?{" "}
+                        <Link href={`/auth/signup?redirect=${redirectPath}`} className="font-medium cursor-pointer text-sm text-blue-600 dark:text-blue-400">
+                            Create an account
+                        </Link>
+                    </div>
+
+                </form>
+            </Card>
         </div>
-
-        {error && (
-          <div className="mb-6 flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl text-red-400 animate-in fade-in slide-in-from-top-2 duration-300">
-            <HiOutlineExclamationCircle className="text-xl flex-shrink-0" />
-            <p className="text-xs font-medium leading-relaxed">{error}</p>
-          </div>
-        )}
-
-        {success && (
-          <div className="mb-6 flex items-center gap-3 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl text-emerald-400 animate-in fade-in slide-in-from-top-2 duration-300">
-            <HiOutlineCheckCircle className="text-xl flex-shrink-0" />
-            <p className="text-xs font-medium leading-relaxed">{success}</p>
-          </div>
-        )}
-
-        <form onSubmit={handleSignIn} className="flex flex-col gap-5">
-          
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-neutral-300 ml-1">Email Address</label>
-            <div className="relative flex items-center">
-              <HiOutlineMail className="absolute left-4 text-neutral-500 text-lg" />
-              <input
-                type="email"
-                placeholder="you@example.com"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                required
-                className="w-full h-12 bg-[#1a1a1a] border border-neutral-800 rounded-xl pl-11 pr-4 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#5c64ff] transition-all"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <div className="flex justify-between items-center px-1">
-              <label className="text-sm font-medium text-neutral-300">Password</label>
-              <Link 
-                href="/forgot-password" 
-                className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors"
-              >
-                Forgot?
-              </Link>
-            </div>
-            <div className="relative flex items-center">
-              <HiOutlineLockClosed className="absolute left-4 text-neutral-500 text-lg" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder="••••••••"
-                value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                required
-                className="w-full h-12 bg-[#1a1a1a] border border-neutral-800 rounded-xl pl-11 pr-11 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#5c64ff] transition-all"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 text-neutral-500 hover:text-neutral-300 transition-colors"
-              >
-                {showPassword ? <AiOutlineEyeInvisible className="text-lg" /> : <AiOutlineEye className="text-lg" />}
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full h-12 mt-2 bg-gradient-to-r from-[#6366f1] to-[#4f46e5] text-white text-sm font-medium rounded-xl hover:opacity-90 shadow-[0_0_20px_rgba(99,102,241,0.2)] transition-all active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? "Signing in..." : "Sign In"}
-          </button>
-        </form>
-
-        <div className="relative flex items-center py-6">
-          <div className="flex-grow border-t border-neutral-800"></div>
-          <span className="flex-shrink-0 px-4 text-xs text-neutral-500 font-medium uppercase tracking-wider">Or continue with</span>
-          <div className="flex-grow border-t border-neutral-800"></div>
-        </div>
-
-        <button 
-          onClick={handleGoogleSignIn}
-          className="w-full h-12 flex items-center justify-center gap-3 bg-[#1a1a1a] hover:bg-[#222222] border border-neutral-800 rounded-xl text-sm font-medium text-neutral-300 transition-colors"
-        >
-          <FcGoogle className="text-xl" />
-          Google
-        </button>
-
-        <div className="mt-8 text-center text-sm text-neutral-400">
-          Don&apos;t have an account?{' '}
-          <Link 
-            href="/sign-up" 
-            className="text-[#5c64ff] font-medium hover:underline underline-offset-4 transition-all"
-          >
-            Sign Up
-          </Link>
-        </div>
-
-      </div>
-    </div>
-  );
-};
-
-export default SignInPage;
+    );
+}

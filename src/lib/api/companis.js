@@ -1,6 +1,9 @@
 import { serverQuery } from "../core/server";
 import { getUserSession } from "../core/session";
-
+ 
+export const getCompanies = async () => {
+    return serverQuery("/api/companies");
+}
 
 export const getCompany = async (recruiterId) => {
     return serverQuery(`/api/my/companies?recruiterId=${recruiterId}`);
