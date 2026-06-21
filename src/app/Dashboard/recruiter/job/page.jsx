@@ -7,6 +7,14 @@ import { Chip, Table, Button } from "@heroui/react";
 
 const RecruiterJobs = async () => {
   const company = await getCompanyLoginUserInfo();
+  if (!company?._id) {
+    return (
+      <div className="p-6">
+        <h2 className="text-2xl font-bold mb-6">Recruiter/Company Manage All Jobs</h2>
+        <p className="text-zinc-400">No company profile found. Please register your company first.</p>
+      </div>
+    );
+  }
   const jobs = await getJobsByUserId(company._id);
 
   return (

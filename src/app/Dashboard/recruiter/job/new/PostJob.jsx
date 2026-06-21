@@ -64,17 +64,18 @@ export default function PostJob({ company }) {
             isPubliclyVisible: true,
         };
 
-     const res = await createJobs(payload);
-        
-        // Add a safety check for 'res'
-        if (res && res.insertedId) {
-            toast.success("Job posted successfully!");
-            e.target.reset();
-            setIsRemote(false);
-            redirect("/Dashboard/recruiter/job");
-        } else {
-            // Provide feedback if the server fails instead of crashing
-            toast.error("Failed to post job. Please try again later.");
+        try {
+            const res = await createJobs(payload);
+            if (res?.insertedId) {
+                toast.success("Job posted successfully!");
+                e.target.reset();
+                setIsRemote(false);
+                redirect("/Dashboard/recruiter/job");
+            } else {
+                toast.error("Failed to post job. Please try again later.");
+            }
+        } catch (error) {
+            toast.error("An error occurred while posting the job. Please try again.");
         }
     };
 
