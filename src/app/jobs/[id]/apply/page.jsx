@@ -15,8 +15,6 @@ const ApplyPage = async ({ params }) => {
     const { id } = await params;
 
     const user = await getUserSession();
-    console.log(user);
-    console.log('Current User Session:', user);
     if (!user) {
         redirect(`/auth/signin?redirect=/jobs/${id}/apply`);
     }
@@ -47,8 +45,6 @@ const ApplyPage = async ({ params }) => {
     const applications = await getApplicationsByJobId(user.id);
 
     const plan = await getPlansById(user?.plan || 'seeker_free')
-    console.log(plan);
-    
     const job = await getJobById(id);
 
     const applicationCount = applications?.length || 0;

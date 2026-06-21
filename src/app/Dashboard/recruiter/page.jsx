@@ -5,7 +5,6 @@ import { File, Person, CircleCheck, Thunderbolt } from "@gravity-ui/icons";
 import { StatewCard } from "@/component/StatewCard"; 
 
 export default function RecruiterPage() {
-    console.log('Reruiter page');
   const metrics = [
     { id: "total-posts", title: "Total Job Posts", value: "48", icon: File },
     { id: "total-applicants", title: "Total Applicants", value: "1,284", icon: Person },

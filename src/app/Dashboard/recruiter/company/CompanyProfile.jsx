@@ -109,8 +109,6 @@ export default function CompanyProfile({ recruiter, recruiterCompany }) {
         }
         setCompany(newCompanyData);
 
-        console.log("Submitted Company Profile Data:", newCompanyData);
-
         const payload = await createCompany(newCompanyData);
 
         if(payload.insertedId) {

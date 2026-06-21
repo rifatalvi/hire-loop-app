@@ -27,8 +27,7 @@ export default async function Success({ searchParams }) {
       email: customerEmail,
       planId: metadata.planId
     }
-     const subscriptions = await createdSubscription(subsInfo);
-     console.log(subscriptions);
+     await createdSubscription(subsInfo);
     return (
       <main className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
         <section 
