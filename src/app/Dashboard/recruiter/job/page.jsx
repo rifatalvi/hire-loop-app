@@ -2,6 +2,7 @@
 import { getCompanyLoginUserInfo } from "@/lib/api/companis";
 import { getJobsByUserId } from "@/lib/api/jobs";
 import { Chip, Table, Button } from "@heroui/react";
+import { getDocumentId } from "@/lib/utils/mongodb";
 // Import your Gravity Icons here, e.g.:
 // import { EyeIcon, EditIcon, TrashIcon } from "@gravity-ui/icons"; 
 
@@ -26,7 +27,7 @@ const RecruiterJobs = async () => {
             
             <Table.Body>
               {jobs.map((job, index) => (
-                <Table.Row key={job._id?.$oid || job._id || job.id || index}>
+                <Table.Row key={getDocumentId(job) || index}>
                   <Table.Cell>{job.jobTitle}</Table.Cell>
                   <Table.Cell className="capitalize">{job.jobCategory}</Table.Cell>
                   <Table.Cell>{job.location || 'Remote'}</Table.Cell>

@@ -1,24 +1,18 @@
 import React from "react";
 import { Card, Button, Link } from "@heroui/react";
 import { MapPin, Briefcase, CircleDollar, ArrowRight } from "@gravity-ui/icons";
+import { formatSalary } from "@/lib/utils/formatters";
+import { getDocumentId } from "@/lib/utils/mongodb";
 
 export default function JobCard({ job }) {
   // Guard clause in case the prop isn't passed or is loading
   if (!job) return null;
 
-  // Format salary string safely (e.g., "160000" becomes "160k")
-  const formatSalary = (amount) => {
-    if (!amount) return "0";
-    const numericAmount = parseInt(amount, 10);
-    return numericAmount >= 1000 ? `${numericAmount / 1000}k` : amount;
-  };
-
   const salaryRange = job.minSalary && job.maxSalary
     ? `$${formatSalary(job.minSalary)}–$${formatSalary(job.maxSalary)} / year`
     : "Salary Negociable";
 
-  // Safely extract the ID string depending on your MongoDB data hydration setup
-  const jobId = job._id?.$oid || job._id;
+  const jobId = getDocumentId(job);
 
   return (
     <Card className="p-6 w-full max-w-[440px] border-none bg-zinc-900 text-zinc-100 rounded-[32px] shadow-2xl">

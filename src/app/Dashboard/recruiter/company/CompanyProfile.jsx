@@ -16,14 +16,16 @@ import {
 } from '@heroui/react';
 import { ArrowUpToLine, Globe, Factory, ArrowRight, Pencil, ChevronDown } from '@gravity-ui/icons';
 import { createCompany } from '@/lib/actions/companys';
+import {
+    textInputClass,
+    textAreaClass,
+    selectBoxClass,
+    triggerClasses,
+    popoverClasses,
+    listItemClasses,
+} from '@/lib/utils/form-styles';
 
-// Layout Shared Style Constants matching your design image
-const textInputClass = "w-full bg-zinc-900/50 border border-zinc-800 text-white rounded-lg px-3 py-2.5 outline-none placeholder:text-zinc-600 focus:border-zinc-700 transition";
-const selectBoxClass = "w-full flex flex-col gap-1";
-const triggerClasses = "w-full bg-zinc-900/50 border border-zinc-800 text-white rounded-lg px-3 py-2.5 flex items-center justify-between outline-none data-[hover=true]:border-zinc-700";
-const popoverClasses = "bg-zinc-950 border border-zinc-800 rounded-lg p-1 shadow-xl min-w-[200px]";
-const listItemClasses = "text-zinc-300 px-3 py-2 rounded-md cursor-pointer hover:bg-zinc-900 hover:text-white outline-none data-[focused=true]:bg-zinc-900";
-const textAreaClass = "w-full bg-zinc-900/50 border border-zinc-800 text-white rounded-lg p-3 outline-none placeholder:text-zinc-600 focus:border-zinc-700 transition resize-none";
+
 
 export default function CompanyProfile({ recruiter, recruiterCompany }) {
     // 1. Core State

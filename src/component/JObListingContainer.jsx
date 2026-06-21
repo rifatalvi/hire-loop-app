@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import JobFilters from "./JobFilter";
 import JobCard from "./JobCard";
+import { getDocumentId } from "@/lib/utils/mongodb";
 
 export default function JobListingContainer({ initialJobs }) {
   const [searchQuery, setSearchQuery] = useState("");
@@ -47,7 +48,7 @@ export default function JobListingContainer({ initialJobs }) {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
           {filteredJobs.map((jobItem) => (
             <JobCard
-              key={jobItem._id?.$oid || jobItem._id} 
+              key={getDocumentId(jobItem)} 
               job={jobItem} 
             />
           ))}

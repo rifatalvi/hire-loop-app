@@ -2,9 +2,10 @@
 
 import React from 'react';
 import { Table, Button, Badge } from '@heroui/react';
-// Assuming gravity-ui/icons are installed and imported like this
 import { CircleArrowDownFill } from '@gravity-ui/icons';
 import { updateCompany } from '@/lib/actions/companys';
+import { formatDateShort } from '@/lib/utils/formatters';
+import { getDocumentId } from '@/lib/utils/mongodb';
 
 
 const CompanyTable = ({ companies }) => {
@@ -18,17 +19,6 @@ const CompanyTable = ({ companies }) => {
 
     const handleReject = async (id) => {
         const result = await updateCompany(id, { status: 'Rejected' })
-    };
-
-    // Helper to format date cleanly like "Oct 12, 2023"
-    const formatDate = (dateString) => {
-        if (!dateString) return '';
-        const date = new Date(dateString);
-        return date.toLocaleDateString('en-US', {
-            month: 'short',
-            day: '2-digit',
-            year: 'numeric',
-        });
     };
 
     // Status mapping for visual styling
@@ -85,7 +75,7 @@ const CompanyTable = ({ companies }) => {
                         </Table.Header>
                         <Table.Body>
                             {companies.map((company) => {
-                                const companyId = company._id?.$oid || company._id;
+                                const companyId = getDocumentId(company);
                                 const statusInfo = getStatusDetails(company.status);
 
                                 return (
@@ -130,7 +120,7 @@ const CompanyTable = ({ companies }) => {
 
                                         {/* Date Submitted */}
                                         <Table.Cell className="py-4 align-middle text-neutral-400">
-                                            {formatDate(company.createdAt?.$date || company.createdAt)}
+                                            {formatDateShort(company.createdAt?.$date || company.createdAt)}
                                         </Table.Cell>
 
                                         {/* Actions Panel */}

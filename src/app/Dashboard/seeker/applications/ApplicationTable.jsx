@@ -2,34 +2,8 @@
 
 import React from 'react';
 import { Table, Chip, Button } from '@heroui/react';
-import { 
-  Code, 
-  LayoutCells, 
-  Database, 
-  Cloud, 
-  Cpu, 
-  Gear 
-} from '@gravity-ui/icons';
-
-// Utility helper to format the "Applied" relative time string
-const formatRelativeTime = (dateString) => {
-  const now = new Date();
-  const appliedDate = new Date(dateString);
-  const diffInMs = now - appliedDate;
-  
-  const diffInHours = Math.floor(diffInMs / (1000 * 60 * 60));
-  if (diffInHours < 24) {
-    return diffInHours <= 1 ? "1 hour ago" : `${diffInHours} hours ago`;
-  }
-  
-  const diffInDays = Math.floor(diffInHours / 24);
-  if (diffInDays < 7) {
-    return diffInDays === 1 ? "1 day ago" : `${diffInDays} days ago`;
-  }
-  
-  const diffInWeeks = Math.floor(diffInDays / 7);
-  return diffInWeeks === 1 ? "1 week ago" : `${diffInWeeks} weeks ago`;
-};
+import { Gear } from '@gravity-ui/icons';
+import { formatRelativeTime } from '@/lib/utils/formatters';
 
 // Helper mapping to choose icons and background colors based on the job title
 // Adjusted to match the dark circular/square icon wrappers in the screenshot

@@ -3,6 +3,7 @@ import React from 'react';
 import { Button, Link } from '@heroui/react';
 import { MapPin, Briefcase, CircleDollar, Calendar, ArrowUpRight } from '@gravity-ui/icons';
 import { getJobById } from '@/lib/api/jobs';
+import { formatSalary, formatDateLong } from '@/lib/utils/formatters';
 
 const Page = async ({ params }) => {
     const { id } = await params;
@@ -17,22 +18,7 @@ const Page = async ({ params }) => {
         );
     }
 
-    // Salary string utility formatter
-    const formatSalary = (amount) => {
-        if (!amount) return "0";
-        const numericAmount = parseInt(amount, 10);
-        return numericAmount >= 1000 ? `${(numericAmount / 1000).toLocaleString()}k` : amount;
-    };
 
-    // Humanize standard date formats (e.g. 2026-07-21 -> July 21, 2026)
-    const formatDate = (dateString) => {
-        if (!dateString) return "N/A";
-        return new Date(dateString).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-        });
-    };
 
     return (
         <main className="w-full min-h-screen bg-zinc-950 text-zinc-100 p-6 md:p-12 lg:p-16">
@@ -136,7 +122,7 @@ const Page = async ({ params }) => {
                             <Calendar className="text-purple-400 w-5 h-5 mt-0.5 flex-shrink-0" />
                             <div>
                                 <span className="text-xs text-zinc-500 block">Application Deadline</span>
-                                <span className="text-sm font-medium text-zinc-200">{formatDate(job.deadline)}</span>
+                                <span className="text-sm font-medium text-zinc-200">{formatDateLong(job.deadline)}</span>
                             </div>
                         </div>
                     </div>

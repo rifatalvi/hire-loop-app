@@ -5,6 +5,7 @@ import { Card, Button, Link, TextField, Label, InputGroup, Input } from "@heroui
 import { Eye, EyeSlash, At, ShieldKeyhole } from "@gravity-ui/icons";
 import { signIn } from "@/lib/auth-client";
 import { useRouter, useSearchParams } from "next/navigation";
+import { ErrorBadge, SuccessBadge } from "@/component/StatusBadge";
 
 export default function SigninPage() {
     // Form fields
@@ -103,17 +104,8 @@ export default function SigninPage() {
                     </TextField>
 
                     {/* Dynamic Status Badges */}
-                    {error && (
-                        <div className="p-3.5 text-xs font-medium rounded-xl bg-red-100/60 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900">
-                            <span className="font-semibold">Error:</span> {error}
-                        </div>
-                    )}
-
-                    {success && (
-                        <div className="p-3.5 text-xs font-medium rounded-xl bg-emerald-100/60 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900">
-                            <span className="font-semibold">Success:</span> {success}
-                        </div>
-                    )}
+                    <ErrorBadge message={error} />
+                    <SuccessBadge message={success} />
 
                     {/* Action Button */}
                     <Button
