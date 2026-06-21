@@ -10,14 +10,25 @@ import { updateCompany } from '@/lib/actions/companys';
 const CompanyTable = ({ companies }) => {
 
     const handleApprove = async (id) => {
-        const result = await updateCompany(id, { status: 'Approved' })
-        if (result.modifiedCount) {
-            console.log(`Approved company with ID: ${id}`, result);
+        try {
+            const result = await updateCompany(id, { status: 'Approved' });
+            if (!result?.modifiedCount) {
+                alert('Failed to approve company. No changes were made.');
+            }
+        } catch (error) {
+            alert('An error occurred while approving the company.');
         }
     };
 
     const handleReject = async (id) => {
-        const result = await updateCompany(id, { status: 'Rejected' })
+        try {
+            const result = await updateCompany(id, { status: 'Rejected' });
+            if (!result?.modifiedCount) {
+                alert('Failed to reject company. No changes were made.');
+            }
+        } catch (error) {
+            alert('An error occurred while rejecting the company.');
+        }
     };
 
     // Helper to format date cleanly like "Oct 12, 2023"

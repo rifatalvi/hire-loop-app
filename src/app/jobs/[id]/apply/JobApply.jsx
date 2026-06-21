@@ -37,12 +37,16 @@ const JobApply = ({ job, applicant }) => {
             ...formData
         };
 
-        console.log('Submitting Application:', submissionData);
-        // Handle your API submission here
-        const res = await submitApplication(submissionData);
-        if(res.insertedId) {
-            alert('Application submitted successfully!');
-            setFormData({ resumeLink: '', portfolioLink: '', additionalNotes: '' });
+        try {
+            const res = await submitApplication(submissionData);
+            if (res?.insertedId) {
+                alert('Application submitted successfully!');
+                setFormData({ resumeLink: '', portfolioLink: '', additionalNotes: '' });
+            } else {
+                alert('Failed to submit application. Please try again.');
+            }
+        } catch (error) {
+            alert('An error occurred while submitting your application. Please try again.');
         }
     };
 

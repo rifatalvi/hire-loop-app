@@ -109,20 +109,24 @@ export default function CompanyProfile({ recruiter, recruiterCompany }) {
         }
         setCompany(newCompanyData);
 
-        console.log("Submitted Company Profile Data:", newCompanyData);
+        try {
+            const payload = await createCompany(newCompanyData);
 
-        const payload = await createCompany(newCompanyData);
-
-        if(payload.insertedId) {
-            const  SaveCompany = {
-                ...newCompanyData,
-                _id: payload.insertedId
+            if (payload?.insertedId) {
+                const SaveCompany = {
+                    ...newCompanyData,
+                    _id: payload.insertedId
+                }
+                setCompany(SaveCompany);
+                toast.success("Company profile created successfully!");
+            } else {
+                toast.error("Failed to save company profile. Please try again.");
+                return;
             }
-            setCompany(SaveCompany);
-
-            toast.success("Company profile created successfully!");
+        } catch (error) {
+            toast.error("An error occurred while saving the company profile.");
+            return;
         }
-
 
         setErrors({});
         setIsEditing(false);

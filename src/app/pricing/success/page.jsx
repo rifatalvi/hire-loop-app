@@ -10,25 +10,31 @@ export default async function Success({ searchParams }) {
     throw new Error('Please provide a valid session_id (`cs_test_...`)')
   }
 
-  const {
-    status,
-    customer_details: { email: customerEmail },
-    metadata
-  } = await stripe.checkout.sessions.retrieve(session_id, {
-    expand: ['line_items', 'payment_intent']
-  })
+  let checkoutSession
+  try {
+    checkoutSession = await stripe.checkout.sessions.retrieve(session_id, {
+      expand: ['line_items', 'payment_intent']
+    })
+  } catch (error) {
+    throw new Error(`Failed to retrieve checkout session: ${error.message}`)
+  }
+
+  const { status, customer_details, metadata } = checkoutSession
+  const customerEmail = customer_details?.email
 
   if (status === 'open') {
     return redirect('/')
   }
 
   if (status === 'complete') {
-    const subsInfo ={
+    if (!customerEmail || !metadata?.planId) {
+      throw new Error('Checkout session is missing required customer email or plan information.')
+    }
+    const subsInfo = {
       email: customerEmail,
       planId: metadata.planId
     }
-     const subscriptions = await createdSubscription(subsInfo);
-     console.log(subscriptions);
+    await createdSubscription(subsInfo);
     return (
       <main className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
         <section 

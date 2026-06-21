@@ -10,11 +10,7 @@ export const createCompany = async (newCompany) =>{
 
 
 export const updateCompany = async (id, data) => {
-    const result = await serverMutation(`/api/company/${id}` , data ,'PATCH');
-    console.log(result);
-    
-    
-    revalidatePath('/Dashboard/admin/companies'); 
-    
+    const result = await serverMutation(`/api/company/${id}`, data, 'PATCH');
+    revalidatePath('/Dashboard/admin/companies');
     return result;
 }
