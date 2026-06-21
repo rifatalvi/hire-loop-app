@@ -19,6 +19,7 @@ import { Briefcase, Globe } from "@gravity-ui/icons";
 
 import { redirect } from "next/navigation";
 import { createJobs } from "@/lib/actions/jobs";
+import { selectBoxClass } from "@/lib/utils/form-styles";
 
 export default function PostJob({ company }) {
     // Mock configuration for recruiter's authenticated state
@@ -78,11 +79,9 @@ export default function PostJob({ company }) {
         }
     };
 
-    // Dark styles styled to match your image_988c20.png reference layout
     const textInputClass = "w-full text-white bg-[#1c1c1e] border border-zinc-800 hover:bg-[#242426] focus:border-zinc-600 rounded-lg h-12 px-3 text-sm placeholder:text-zinc-600 outline-none transition-all";
     const textAreaClass = "w-full text-white bg-[#1c1c1e] border border-zinc-800 hover:bg-[#242426] focus:border-zinc-600 rounded-lg p-3 text-sm placeholder:text-zinc-600 outline-none transition-all";
 
-    const selectBoxClass = "w-full";
     const triggerClasses = "w-full flex items-center justify-between bg-[#1c1c1e] border border-zinc-800 hover:bg-[#242426] h-12 rounded-lg px-3 text-white transition-all text-sm outline-none data-[focused=true]:border-zinc-600 data-[invalid=true]:border-danger";
     const popoverClasses = "bg-[#1c1c1e] border border-zinc-800 text-white rounded-lg shadow-xl p-1";
     const listItemClasses = "flex items-center justify-between p-2 rounded-md hover:bg-zinc-800 cursor-pointer text-sm text-zinc-200 outline-none data-[focused=true]:bg-zinc-800";
