@@ -18,7 +18,8 @@ export default function SigninPage() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const searchParams = useSearchParams();
-    const redirectPath = searchParams.get("redirect") || "/";
+    const rawRedirect = searchParams.get("redirect") || "/";
+    const redirectPath = rawRedirect.startsWith("/") && !rawRedirect.startsWith("//") ? rawRedirect : "/";
 
     const toggleVisibility = () => setIsVisible(!isVisible);
 

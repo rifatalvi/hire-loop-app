@@ -12,7 +12,7 @@ const CompanyTable = ({ companies }) => {
     const handleApprove = async (id) => {
         const result = await updateCompany(id, { status: 'Approved' })
         if (result.modifiedCount) {
-            console.log(`Approved company with ID: ${id}`, result);
+            // approved
         }
     };
 

@@ -132,7 +132,7 @@ const ApplicationsTable = ({ applications }) => {
                           size="sm" 
                           variant="light" 
                           className="text-gray-400 hover:text-gray-800 font-normal text-sm bg-transparent"
-                          onClick={() => console.log('Details for:', job.jobId)}
+                          onClick={() => {}}
                         >
                           Details
                         </Button>

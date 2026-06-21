@@ -15,7 +15,8 @@ export default function SignupPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const searchParams = useSearchParams();
-    const redirectPath = searchParams.get("redirect") || "/";
+    const rawRedirect = searchParams.get("redirect") || "/";
+    const redirectPath = rawRedirect.startsWith("/") && !rawRedirect.startsWith("//") ? rawRedirect : "/";
     const [role, setRole] = useState("seeker");
 
     // UI States

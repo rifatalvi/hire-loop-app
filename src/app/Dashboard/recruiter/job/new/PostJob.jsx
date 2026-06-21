@@ -22,9 +22,6 @@ import { createJobs } from "@/lib/actions/jobs";
 
 export default function PostJob({ company }) {
     // Mock configuration for recruiter's authenticated state
-    console.log("PostJob component received company prop:", company);
-    
-
     const [isRemote, setIsRemote] = useState(false);
     const [errors, setErrors] = useState({});
 
@@ -46,7 +43,6 @@ export default function PostJob({ company }) {
         if (!data.deadline) newErrors.deadline = "Application deadline is required";
         if (!data.responsibilities) newErrors.responsibilities = "Responsibilities are required";
         if (!data.requirements) newErrors.requirements = "Requirements are required";
-        console.log("Validation errors:", newErrors);
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
             return;

@@ -1,11 +1,16 @@
 'use server';
 
 import { serverQuery } from "../core/server";
+import { getUserSession } from "../core/session";
 
 const baseUri = process.env.NEXT_SERVER_BSE_URI
 export const createJobs = async (newJobsData) => {
+    const user = await getUserSession();
+    if (!user || user.role !== "recruiter") {
+        throw new Error("Unauthorized");
+    }
+
     try {
-  
         const res = await fetch(`${baseUri}/api/jobs`, {
              method: 'POST',
             headers: {
@@ -22,7 +27,6 @@ export const createJobs = async (newJobsData) => {
         return data; 
 
     } catch (error) {
-        console.error("Error inside createJobs fetch:", error);
         return null; 
     }
 }
